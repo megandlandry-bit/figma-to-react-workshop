@@ -1,0 +1,156 @@
+--- a/src/ui/compositions/Footers/Footers.tsx
++++ b/src/ui/compositions/Footers/Footers.tsx
+@@ -11,14 +11,23 @@
+   TextStrong,
+ } from "primitives";
+
+-export type FooterProps = Omit<SectionProps, "variant" | "padding" | "src">;
+-export function Footer({ className, ...props }: FooterProps) {
++export type FooterProps = Omit<SectionProps, "variant" | "padding" | "src"> & {
++  appearance?: "brand" | "subtle";
++  showSocialIcons?: boolean;
++};
++export function Footer({
++  className,
++  appearance = "brand",
++  showSocialIcons = false,
++  ...props
++}: FooterProps) {
+   const { isTabletDown } = useMediaQuery();
+   const listDensity = isTabletDown ? "tight" : "default";
+   return (
+     <Section
+       elementType="footer"
+-      variant="brand"
++      className={className}
++      variant={appearance}
+       paddingTop="1600"
+       paddingBottom="4000"
+       style={{ marginTop: "auto" }}
+@@ -26,34 +35,41 @@
+     >
+       <Flex wrap type="quarter" gap="600" container>
+         <FlexItem size="minor">
+-          <Flex direction="column" gap="600" alignSecondary="start">
+-            <FlexItem>
++          {showSocialIcons ? (
++            <Flex alignPrimary="space-between" alignSecondary="center">
+               <Logo className="footer-logo" />
+-            </FlexItem>
+-            <TextLinkList density={listDensity}>
+-              <TextListItem>
+-                <TextLink href="https://www.figma.com">figma.com</TextLink>
+-              </TextListItem>
+-              <TextListItem>
+-                <TextLink href="https://www.x.com/figma">X</TextLink>
+-              </TextListItem>
+-              <TextListItem>
+-                <TextLink href="https://instagram.com/figma">
+-                  Instagram
+-                </TextLink>
+-              </TextListItem>
+-              <TextListItem>
+-                <TextLink href="https://www.youtube.com/@Figma">
+-                  YouTube
+-                </TextLink>
+-              </TextListItem>
+-              <TextListItem>
+-                <TextLink href="https://www.linkedin.com/company/figma/">
+-                  LinkedIn
+-                </TextLink>
+-              </TextListItem>
+-            </TextLinkList>
+-          </Flex>
++              <SocialButtons />
++            </Flex>
++          ) : (
++            <Flex direction="column" gap="600" alignSecondary="start">
++              <FlexItem>
++                <Logo className="footer-logo" />
++              </FlexItem>
++              <TextLinkList density={listDensity}>
++                <TextListItem>
++                  <TextLink href="https://www.figma.com">figma.com</TextLink>
++                </TextListItem>
++                <TextListItem>
++                  <TextLink href="https://www.x.com/figma">X</TextLink>
++                </TextListItem>
++                <TextListItem>
++                  <TextLink href="https://instagram.com/figma">
++                    Instagram
++                  </TextLink>
++                </TextListItem>
++                <TextListItem>
++                  <TextLink href="https://www.youtube.com/@Figma">
++                    YouTube
++                  </TextLink>
++                </TextListItem>
++                <TextListItem>
++                  <TextLink href="https://www.linkedin.com/company/figma/">
++                    LinkedIn
++                  </TextLink>
++                </TextListItem>
++              </TextLinkList>
++            </Flex>
++          )}
+         </FlexItem>
+         <TextLinkList
+           density={listDensity}
+--- a/src/ui/primitives/Button/Button.tsx
++++ b/src/ui/primitives/Button/Button.tsx
+@@ -25,7 +25,7 @@
+
+   return isAnchorProps(props) ? (
+     <RACLink
+-      {...sharedProps}
++      {...(sharedProps as ComponentPropsWithoutRef<typeof RACLink>)}
+       className={classNames}
+       ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+     >
+@@ -33,7 +33,7 @@
+     </RACLink>
+   ) : (
+     <RACButton
+-      {...sharedProps}
++      {...(sharedProps as ComponentPropsWithoutRef<typeof RACButton>)}
+       className={classNames}
+       ref={ref as React.ForwardedRef<HTMLButtonElement>}
+     >
+@@ -71,7 +71,7 @@
+
+   return isAnchorProps(props) ? (
+     <RACLink
+-      {...sharedProps}
++      {...(sharedProps as ComponentPropsWithoutRef<typeof RACLink>)}
+       className={classNames}
+       ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+     >
+@@ -79,7 +79,7 @@
+     </RACLink>
+   ) : (
+     <RACButton
+-      {...sharedProps}
++      {...(sharedProps as ComponentPropsWithoutRef<typeof RACButton>)}
+       className={classNames}
+       ref={ref as React.ForwardedRef<HTMLButtonElement>}
+     >
+--- a/src/ui/utils/AnchorOrButton.tsx
++++ b/src/ui/utils/AnchorOrButton.tsx
+@@ -34,7 +34,7 @@
+   const { style, ...sharedProps } = props;
+   return isAnchorProps(props) ? (
+     <RACLink
+-      {...sharedProps}
++      {...(sharedProps as ComponentPropsWithoutRef<typeof RACLink>)}
+       className={props.className}
+       ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+     >
+@@ -42,7 +42,7 @@
+     </RACLink>
+   ) : (
+     <RACButton
+-      {...sharedProps}
++      {...(sharedProps as ComponentPropsWithoutRef<typeof RACButton>)}
+       className={props.className}
+       ref={ref as React.ForwardedRef<HTMLButtonElement>}
+     >
