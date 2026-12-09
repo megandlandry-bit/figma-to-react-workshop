@@ -6,9 +6,11 @@ Turn a Figma design into a working React prototype with Figma’s Simple Design 
 
 ## Preview the example
 
+The catalog and book detail images are frame exports from the workshop’s Figma prototype. The Account image shows the running public example with sample contact details.
+
 | Books catalog | Book detail | Account |
 | --- | --- | --- |
-| ![Books catalog and first card](docs/screenshots/catalog.png) | ![Crossing The Pacific book detail](docs/screenshots/book-detail.png) | ![Account screen with fictional example details](docs/screenshots/account.png) |
+| ![Books catalog frame from Figma](docs/screenshots/catalog.png) | ![Crossing The Pacific book detail frame from Figma](docs/screenshots/book-detail.png) | ![Account screen with fictional example details](docs/screenshots/account.png) |
 
 ## Run the prototype locally
 
@@ -36,4 +38,4 @@ Connect your GitHub copy to a Vercel project. Select **Vite**, use the repositor
 
 ## Credits
 
-This workshop is built with Figma’s [Simple Design System](https://github.com/figma/sds). The [upstream MIT notice](docs/SDS-LICENSE.txt) applies to SDS. The workshop example uses the original workshop book and reviewer imagery, sample account data, and screenshots captured from the running app.
+This workshop is built with Figma’s [Simple Design System](https://github.com/figma/sds). The [upstream MIT notice](docs/SDS-LICENSE.txt) applies to SDS. The workshop example uses the original workshop book and reviewer imagery, sample account data, and reference images from the workshop build and design.
