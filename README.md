@@ -34,6 +34,8 @@ Open [the local prototype](http://localhost:8000). The install downloads the pin
 
 ## Publish your prototype
 
+If the usual Vercel preview path is unavailable, ask the user whether they want to sign in to Vercel for a project preview or use an anonymous preview that expires after one hour. Wait for their choice before creating an anonymous preview.
+
 Connect your GitHub copy to a Vercel project. Select **Vite**, use the repository root, install with `npm ci`, build with `npm run build`, and publish `dist`. Push a branch for review, verify the preview, then merge into the configured production branch when ready. Verify the running production URL in a signed-out browser before sharing it publicly. [Vercel Git deployments](https://vercel.com/docs/git) · [Deployment protection](https://vercel.com/docs/deployment-protection)
 
 ## Credits
