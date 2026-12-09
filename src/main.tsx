@@ -22,14 +22,14 @@ function DisplayOnly({ children }: { children: ReactNode }) {
   return <div className="display-only" ref={node => node?.setAttribute("inert", "")}>{children}</div>;
 }
 
-function PrototypeHeader() {
+function PrototypeHeader({ isProduct }: { isProduct: boolean }) {
   return (
     <Section elementType="header" className="prototype-header" variant="stroke" padding="600">
       <Flex container alignPrimary="space-between" alignSecondary="center">
         <DisplayOnly><Logo /></DisplayOnly>
         <MenuTrigger>
           <IconButton aria-label="Open navigation menu" variant="subtle"><IconMenu size="40" /></IconButton>
-          <MenuPopover className="prototype-menu-overlay" placement="bottom right" offset={27} containerPadding={0} shouldFlip={false}>
+          <MenuPopover className={isProduct ? "prototype-menu-overlay product-menu-overlay" : "prototype-menu-overlay"} placement="bottom right" offset={27} containerPadding={0} shouldFlip={false}>
             <Menu className="prototype-menu">
               <MenuItem href={homeRoute}>Books</MenuItem>
               <MenuItem href={accountRoute}>Your account</MenuItem>
@@ -215,7 +215,7 @@ function App() {
 
   return (
     <>
-      <PrototypeHeader />
+      <PrototypeHeader isProduct={!!book} />
       <main ref={main} tabIndex={-1}>
         {book ? <Product key={book.slug} book={book} /> : isAccount ? <Account /> : <Home />}
       </main>

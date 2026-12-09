@@ -217,7 +217,11 @@
 }
 
 .prototype-menu-overlay[data-entering] {
-  animation: prototype-menu-enter 300ms ease-out;
+  animation: prototype-menu-enter 300ms ease-in;
+}
+
+.product-menu-overlay[data-entering] {
+  animation-timing-function: ease-out;
 }
 
 @keyframes prototype-menu-enter {
