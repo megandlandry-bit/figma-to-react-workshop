@@ -3,13 +3,14 @@ import { Card, Footer, FormBox, Hero, ReviewCard } from "compositions";
 import { IconCheck, IconHeart, IconMenu, IconSliders } from "icons";
 import { Flex, FlexItem, Section } from "layout";
 import {
-  Accordion, AccordionItem, Button, ButtonGroup, Form, IconButton,
+  Accordion, AccordionItem, Button, ButtonGroup, Form, IconButton, Image,
   Input, InputField, Logo, Menu, MenuItem, MenuPopover, MenuTrigger, PaginationPrevious, Search,
   SelectField, SelectItem, Tag, TagToggle, TagToggleGroup, TagToggleList,
   Text, TextContentHeading, TextContentTitle, TextHeading, TextPrice,
 } from "primitives";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import reviewer from "./assets/reviewer.png";
 import { bookRoute, books, type Book } from "./books";
 import "../vendor/sds/src/index.css";
 import "./prototype.css";
@@ -61,14 +62,6 @@ function CatalogControls() {
   );
 }
 
-function BookCover({ book }: { book: Book }) {
-  return (
-    <div className={`book-cover ${book.slug}`} aria-hidden="true">
-      <span>{book.title}</span>
-    </div>
-  );
-}
-
 function Home() {
   return (
     <>
@@ -81,7 +74,7 @@ function Home() {
           <Flex wrap type="third" gap="600">
             {books.map(book => (
               <Card key={book.slug} padding="600" direction="vertical" variant="stroke"
-                asset={<BookCover book={book} />}
+                asset={<Image src={book.cover} alt={book.alt} aspectRatio="1-1" size="small" className={book.slug} />}
               >
                 <Flex direction="column" gap="200">
                   <TextHeading>{book.title}</TextHeading>
@@ -118,7 +111,7 @@ function Product({ book }: { book: Book }) {
       <Section className="product-details" padding="600">
         <Flex container type="half" wrap gap="600">
           <div className="product-photo">
-            <BookCover book={book} />
+            <Image src={book.detailImage} alt={book.alt} size="fill" aspectRatio="1-1" variant="default" className={book.slug} />
             <DisplayOnly>
               <IconButton className="favorite" aria-label="Favorite this book"><IconHeart /></IconButton>
             </DisplayOnly>
@@ -157,7 +150,7 @@ function Product({ book }: { book: Book }) {
           <FlexItem>
             <Flex wrap type="third" gap="600">
               {Array.from({ length: 3 }, (_, index) => (
-                <ReviewCard key={index} stars={5} title="Review title" body="Review body" date="Date" name="Reviewer name" />
+                <ReviewCard key={index} stars={5} src={reviewer} title="Review title" body="Review body" date="Date" name="Reviewer name" />
               ))}
             </Flex>
           </FlexItem>

@@ -36,4 +36,4 @@ Connect your GitHub copy to a Vercel project. Select **Vite**, use the repositor
 
 ## Credits
 
-This workshop is built with Figma’s [Simple Design System](https://github.com/figma/sds). The [upstream MIT notice](docs/SDS-LICENSE.txt) applies to SDS. The workshop example uses local typographic covers, sample account data, and screenshots captured from the running app.
+This workshop is built with Figma’s [Simple Design System](https://github.com/figma/sds). The [upstream MIT notice](docs/SDS-LICENSE.txt) applies to SDS. The workshop example uses the original workshop book and reviewer imagery, sample account data, and screenshots captured from the running app.

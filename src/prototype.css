@@ -14,37 +14,11 @@
   aspect-ratio: 1;
 }
 
-.book-cover {
-  --cover-background: #174851;
-  --cover-ink: #fff8e9;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: 16%;
-  background: var(--cover-background);
-  color: var(--cover-ink);
-  container-type: inline-size;
-  text-align: center;
-}
-
-.book-cover span {
+.product-photo > .image {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  border-block: 1px solid currentColor;
-  padding-block: 12%;
-  font: 600 17cqi/1.05 Georgia, serif;
-}
-
-.book-cover.the-history-of-sailing {
-  --cover-background: #783e31;
-}
-
-.book-cover.crossing-the-pacific {
-  --cover-background: #233a67;
-}
-
-.book-cover.all-about-sails {
-  --cover-background: #dfcbb2;
-  --cover-ink: #342b24;
+  height: 100%;
 }
 
 .product-photo .favorite {
@@ -75,9 +49,8 @@
   gap: var(--sds-size-space-400);
 }
 
-.home-cards .card-asset > .book-cover {
-  width: 160px;
-  padding: 24px;
+.home-cards .card-asset > .image {
+  width: var(--image-size-height);
   border-radius: var(--sds-size-radius-200);
 }
 
@@ -201,6 +174,11 @@
 .home-cards .tag-toggle {
   flex: none;
   white-space: nowrap;
+}
+
+.home-cards .all-about-sails,
+.product-photo .all-about-sails {
+  object-position: center bottom;
 }
 
 .product-back {
