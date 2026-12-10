@@ -1,5 +1,12 @@
 :root {
   --sds-typography-family-sans: "Inter Variable", sans-serif;
+  --prototype-width: 100%;
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  :root {
+    --prototype-width: 375px;
+  }
 }
 
 .secondary-copy,
@@ -195,7 +202,7 @@
   --sds-responsive-ratio-column-quarter-minor: 4;
   --sds-responsive-ratio-column-third-major: 3;
   --sds-responsive-ratio-column-third-minor: 3;
-  max-width: 375px;
+  max-width: var(--prototype-width);
   margin-inline: auto;
 }
 
@@ -212,8 +219,8 @@
 }
 
 .prototype-menu-overlay {
-  left: max(0px, calc((100vw - 375px) / 2)) !important;
-  width: min(100vw, 375px);
+  left: calc((100% - var(--prototype-width)) / 2) !important;
+  width: var(--prototype-width);
 }
 
 .prototype-menu-overlay[data-entering] {
